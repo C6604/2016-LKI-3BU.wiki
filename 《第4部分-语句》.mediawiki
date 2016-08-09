@@ -2,12 +2,62 @@
 时昌彬  郭思  黄佳欣  兰杰  陈渊  何刚  刘思  徐杰  李腾飞  陈欢欢  梁运
 
 === 第14章 组织直线型代码（时昌彬）===
-====xxxxxxx心得====
-心得1的详细说明YYYYYYYYYYYYYYYYYYYY
-====xxxxxx心得2====
-心得2的详细说明YYYYYYYYYYYYYYYYYYYY
+=====确保对于等量的分支是正确的（C6604 郭思）=====
+　　在循环里，要仔细考虑端点的值，在条件语句里，也要确定条件是否满足实际情况。
+<pre>
+int A=5;
+int n=0;
+If (A > 1) {
+    n++;
+    A--;
+}
+</pre>
+<pre>
+int A=5;
+int n=0;
+If (A >= 1) {
+    n++;
+    A--;
+}
+</pre>
+　　上面两段代码中，由于条件的不同，最终ｎ的值也不一样。这只是一个比较小的问题，如果在很复杂，很重要的代码中发生这样的问题，很可能会造成不易发现的错误。
 
 
+=====让if子句后面跟一个有意义的语句（C6604 郭思）=====
+　　有时候，在某个条件下没有动作要进行，也就是If子句是空的。比如下面的代码：
+<pre>
+int A=5;
+int n=0;
+If (A < 1) 
+    ;
+else {
+    n++;
+    A--;
+}
+</pre>
+　　这样看上去很奇怪，这时我们可以对if的条件做否定，把else的子句移到if子句中，并去掉else子句。比如：
+<pre>
+int A=5;
+int n=0;
+If (A >= 1) {
+    n++;
+    A--;
+}
+</pre>
+
+=====要考虑else子句（C6604 郭思）=====
+　　很多情况下，我们写的代码都只有if语句，其实，在我们写代码的时候，应该吧else的情况也考虑到，可以编写一个else的空语句。另外，当在测试的过程中遇到只有if语句的时候，除非原因显而易见，否则要用注释来解释为什么这里不需要else子句。
+<pre>
+//if color is vaild
+if (COLOR_MIN <= color && color<= COLOR_MAX){
+    //do something
+    ....
+}
+else {
+    //else color is invaild
+    //screen not written to -- safely ignore command
+}
+</pre>
 
 === 第15章 使用条件语句（郭思）===
 　　　　程序可以通过return和exit在任何时候退出子程序。比如C++和Java中的return，VB中的Exit Sub和Exit Function。Java中的return一般就是在有返回值的方法中，用来返回方法指定类型的值，同时结束方法执行；也可以在返回值为void的方法中，用来终止方法运行。
