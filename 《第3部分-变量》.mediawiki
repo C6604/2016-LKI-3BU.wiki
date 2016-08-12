@@ -2,6 +2,96 @@
 邵志超  王西亚  徐超  段宗超  闫玲玲  徐钰颖  范子高  肖秀丽  葛川川  钟红飞  李勇  甘建伟  赵明月
 
 === 第10章 使用变量的一般事项（邵志超）===
+=====在布尔表达式的判断中用true和false来表示真和假（工号C6604 郭思）=====
+　　有时我们会在代码中看到布尔表达式除了用true和false来表示真假外，还有用0和1的，或者自定义数据的。
+*'''不好的代码（使用1和0判断）'''
+<pre>
+public class Test
+{
+    public static void main(String args[])
+    {
+        int A,B;
+        ....
+        if (A==1)
+            //do something;
+            ....
+        if (B==0)
+            //do something;
+            ....
+    }
+}
+</pre>
+　　上面的代码使用0和1进行布尔判断，根本看不出1是代表真还是假，甚至1和0是不是代表真假都不知道，这样在查看或者修改代码的时候，会有很大的困难。另外由于是简单的数字，在输入时很有可能会写错，而且如果写错了也很难发现。
+*'''好代码（使用true和false判断）'''
+<pre>
+public class Test
+{
+    public static void main(String args[])
+    {
+        boolean flag;
+        if (flag==true)
+            //do something;
+            ....
+        if (flag==false)
+            //do something;
+            ....
+    }
+}
+</pre>　
+　　使用true和false就可以很清晰地表示真假了,而且写错的可能性也降低了。
+
+
+=====隐式地比较布尔值与true和false（工号C6604 郭思）=====
+　　把表达式当做布尔表达式，可以把true和false隐藏，让式子更清晰。比如：　　
+    if(A==false) ...
+    if((A>B)==true) ...
+可以写成：
+    if(!A) ...
+    if(A>B) ...
+　　这样隐式地表达，意思清晰，还减少了阅读量。下面有个更具体的例子：
+<pre>
+public class Test
+{
+    public static void main(String args[])
+    {
+        int A;
+        int B;
+        boolean C;
+        ....
+        if (A>B)
+            //do something;
+            ....
+        if (!C)
+            //do something;
+            ....
+    }
+}
+</pre>
+=====用非空的循环体代替空语句（工号C6604 郭思）=====
+*'''用;表示的空语句'''
+<pre>
+int A[10];
+int a=0;
+while(A[a++] != 0){
+    ;
+}
+</pre>
+*'''转换成非空循环体'''
+<pre>
+int A[10];
+int a=0;
+int num=A[a];
+a++;
+while(num != 0){
+    num=A[a];
+    a++;
+}
+</pre>
+　　对比上面两段代码，可以看出，用非循环体代替空语句时，引入了一个新的变量num，但是更加直观，代码也更容易理解。
+
+
+
+
 ====xxxxxxx心得====
 心得1的详细说明YYYYYYYYYYYYYYYYYYYY
 ====xxxxxx心得2====
