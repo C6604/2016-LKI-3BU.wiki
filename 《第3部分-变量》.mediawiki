@@ -23,14 +23,14 @@ if(log){
 
 =====把复杂的表达式做成布尔函数（工号C6604 郭思）=====
 　　如果一个复杂的判断需要重复做，或者会影响对主程序的理解，就可以把这个判断提取成一个函数，然后判断函数的返回值就可以了。当这个代码不重要时，可以不理会它。
-*'''复杂的表达式'''
+*复杂的表达式
 <pre>
 if(条件1 && 条件2 && 条件3 && 条件4 && 条件5){
     //do something
     ...
 }
 </pre>
-*'''布尔函数'''
+*布尔函数
 <pre>
 public class panduan{
     public static boolean panduan(){
@@ -44,7 +44,7 @@ public class panduan{
     }
 }
 </pre>
-*'''主流程'''
+*主流程
 <pre>
 if(panduan()){
     //do something
